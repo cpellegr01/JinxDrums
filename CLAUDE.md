@@ -20,7 +20,7 @@ runtime dependencies.
   filterable in the library).
 - One-off changes to the live song list go in `server/seed/<name>.json` and
   are applied once on start by `applyLibraryUpdate` in `db.mjs` (meta flag).
-  `library-2026-12` added 21 songs and set every difficulty. Keep
+  `library-2026-12` added 25 songs and set every difficulty. Keep
   `songs.json` in step so a fresh install matches.
 
 ## Sign-in
