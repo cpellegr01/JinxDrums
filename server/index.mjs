@@ -16,7 +16,7 @@ import { VERSION } from '../src/version.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DIST = join(HERE, '..', 'dist');
-const PORT = Number(process.env.PORT ?? 5178);
+const PORT = Number(process.env.PORT ?? 5180);
 /* Loopback only: the identity headers are trusted because only Caddy can
  * reach this port. */
 const HOST = process.env.HOST ?? '127.0.0.1';

@@ -20,7 +20,8 @@ systemctl daemon-reload
 systemctl enable jinxdrums >/dev/null
 
 install -m 644 "$APP_DIR/deploy/jinxdrums.caddy" /etc/caddy/sites/jinxdrums.caddy
-caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null
+# Not `caddy validate` as root: it creates root-owned log files and Caddy
+# then fails to start. A reload with a bad file keeps the old config running.
 systemctl reload caddy
 
 install -m 755 "$APP_DIR/deploy/backup.sh" /usr/local/bin/jinxdrums-backup

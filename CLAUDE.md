@@ -21,7 +21,7 @@ runtime dependencies.
 ## Sign-in
 
 No sign-in of its own. The Conforza front door signs people in; Caddy checks
-every request (`import conforza_auth jinxdrums`) and passes `X-Conforza-User-*`
+every request (`import conforza_auth jinx`) and passes `X-Conforza-User-*`
 headers, read in `server/identity.mjs`. Front-door administrators can edit
 (`canEdit`); anyone else let in can only read. The API must stay bound to
 127.0.0.1. Locally, `JINX_DEV_USER=you@example.com` stands in (as an
@@ -30,8 +30,8 @@ administrator).
 ## Run locally
 
     npm install
-    JINX_DEV_USER=dev@example.com npm run server   # API on 5178
-    npm run dev                                    # UI on 5177
+    JINX_DEV_USER=dev@example.com npm run server   # API on 5180
+    npm run dev                                    # UI on 5179
     npm test
 
 ## Server

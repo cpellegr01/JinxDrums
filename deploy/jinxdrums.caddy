@@ -1,8 +1,9 @@
 # Jinx Drums — Caddy site block.
 #
 # Installed by deploy/setup.sh to /etc/caddy/sites/jinxdrums.caddy; the main
-# Caddyfile (conforza-home) imports it and defines the conforza_auth and
-# conforza_headers snippets used here.
+# Caddyfile (conforza-home) imports it and defines conforza_auth. The app key
+# "jinx" must be in conforza-home's server/seed/apps.json, or the front door
+# refuses everyone.
 
 jinx.conforza.us {
 	encode zstd gzip
@@ -14,7 +15,7 @@ jinx.conforza.us {
 
 	# Everything else needs a front-door sign-in with access to Jinx Drums.
 	handle {
-		import conforza_auth jinxdrums
+		import conforza_auth jinx
 
 		handle /api/* {
 			reverse_proxy 127.0.0.1:8790
@@ -27,7 +28,21 @@ jinx.conforza.us {
 		}
 	}
 
-	import conforza_headers
+	# conforza_headers written out, as SAM does, with one change: YouTube
+	# refuses to play embeds that send no referrer, so the referrer policy is
+	# strict-origin-when-cross-origin rather than same-origin.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+	@immutable path /assets/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@page not path /assets/* /api/*
+	header @page Cache-Control "no-cache"
 
 	log {
 		output file /var/log/caddy/jinxdrums.log {
