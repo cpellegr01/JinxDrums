@@ -1,0 +1,38 @@
+# Jinx Drums — Caddy site block.
+#
+# Installed by deploy/setup.sh to /etc/caddy/sites/jinxdrums.caddy; the main
+# Caddyfile (conforza-home) imports it and defines the conforza_auth and
+# conforza_headers snippets used here.
+
+jinx.conforza.us {
+	encode zstd gzip
+
+	# The health probe is open, so a deploy can be verified without an account.
+	handle /api/health {
+		reverse_proxy 127.0.0.1:8790
+	}
+
+	# Everything else needs a front-door sign-in with access to Jinx Drums.
+	handle {
+		import conforza_auth jinxdrums
+
+		handle /api/* {
+			reverse_proxy 127.0.0.1:8790
+		}
+
+		handle {
+			root * /srv/jinxdrums/dist
+			try_files {path} /index.html
+			file_server
+		}
+	}
+
+	import conforza_headers
+
+	log {
+		output file /var/log/caddy/jinxdrums.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+	}
+}

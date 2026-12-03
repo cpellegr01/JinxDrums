@@ -1,0 +1,51 @@
+# Jinx Drums
+
+Claudio's play-along app for drumming to YouTube songs, at
+https://jinx.conforza.us. Fourth app on the Conforza server; stack and deploy
+match SokkerLiga: Node 22 + Vite + React + SQLite (`node:sqlite`), no server
+runtime dependencies.
+
+## What it does
+
+- Song library (search, status filter: Wish list / Learning / Ready, artist
+  filter). Starter list of 47 songs copied from the old jinxdrums.zite.so site
+  lives in `server/seed/songs.json`; it loads once into an empty database
+  (`meta.seeded`), so songs deleted on purpose never come back.
+- Song page: YouTube player (IFrame API, `src/components/Player.jsx`), Full
+  song / Drumless switch, speed 50–100%, A–B loop, section markers per video
+  version (click to jump).
+- Notes per song: drum module kit number/name + settings, tab link + tab
+  details (shown monospace for ASCII drum tabs), other notes, BPM, time
+  signature, difficulty.
+
+## Sign-in
+
+No sign-in of its own. The Conforza front door signs people in; Caddy checks
+every request (`import conforza_auth jinxdrums`) and passes `X-Conforza-User-*`
+headers, read in `server/identity.mjs`. Front-door administrators can edit
+(`canEdit`); anyone else let in can only read. The API must stay bound to
+127.0.0.1. Locally, `JINX_DEV_USER=you@example.com` stands in (as an
+administrator).
+
+## Run locally
+
+    npm install
+    JINX_DEV_USER=dev@example.com npm run server   # API on 5178
+    npm run dev                                    # UI on 5177
+    npm test
+
+## Server
+
+VPS `root@2.25.65.188`. Code `/srv/jinxdrums`, DB
+`/var/lib/jinxdrums/jinxdrums.db`, user/unit `jinxdrums`, port 8790, Caddy
+block `deploy/jinxdrums.caddy` → `/etc/caddy/sites/`. Nightly backup to
+`/var/backups/jinxdrums` (cron `/etc/cron.d/jinxdrums-backup`).
+
+First time only: sync the code, then `deploy/setup.sh` on the server.
+Every deploy: bump `src/version.js`, then `./deploy/ship.sh "message"` from
+the Mac. `/api/health` is open; everything else needs a front-door sign-in.
+
+## Conventions
+
+- Error messages from the server are shown to a person as-is.
+- New columns go in `ADDED_COLUMNS` in `server/db.mjs`.
