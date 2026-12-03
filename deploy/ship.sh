@@ -35,7 +35,9 @@ fi
 
 if git remote get-url origin >/dev/null 2>&1; then
   echo "==> Pushing"
-  git push -q origin main
+  # This Mac has no GitHub sign-in over https; changes usually reach GitHub
+  # from elsewhere and are pulled here. A failed push is reported, not fatal.
+  git push -q origin main || echo "WARNING: push to GitHub failed; the deploy continues."
 fi
 
 echo "==> Syncing to the server"

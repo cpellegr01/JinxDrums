@@ -68,7 +68,7 @@ function clean(body) {
     bpm: optionalInt(body.bpm, 'BPM', 20, 400),
     time_signature: text(body.time_signature, 10, 'The time signature') || null,
     status,
-    difficulty: optionalInt(body.difficulty, 'Difficulty', 1, 5),
+    difficulty: difficulty(body.difficulty),
     kit_number: text(body.kit_number, 40, 'The kit number') || null,
     kit_name: text(body.kit_name, 100, 'The kit name') || null,
     tab_url: optionalUrl(body.tab_url),
@@ -76,6 +76,15 @@ function clean(body) {
     tab_notes: text(body.tab_notes, 50000, 'Tab notes'),
     general_notes: text(body.general_notes, 20000, 'Notes'),
   };
+}
+
+/* Drum difficulty: 1 Beginner, 2 Intermediate, 3 Advanced. */
+export const DIFFICULTIES = { 1: 'Beginner', 2: 'Intermediate', 3: 'Advanced' };
+function difficulty(v) {
+  if (v === undefined || v === null || v === '') return null;
+  const n = Number(v);
+  if (!DIFFICULTIES[n]) throw new ValidationError('Pick a difficulty: Beginner, Intermediate or Advanced.');
+  return n;
 }
 
 const FIELDS = ['title', 'artist', 'video_full', 'video_drumless', 'bpm', 'time_signature', 'status', 'difficulty',

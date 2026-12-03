@@ -36,7 +36,7 @@ test('everything else needs the front door', async () => {
 
 test('a member can read but not change', async () => {
   const songs = await (await fetch(`${base}/api/songs`, { headers: as('member') })).json();
-  assert.equal(songs.length, 47);
+  assert.equal(songs.length, 68);
   const res = await fetch(`${base}/api/songs/${songs[0].id}`, { method: 'DELETE', headers: as('member') });
   assert.equal(res.status, 403);
 });

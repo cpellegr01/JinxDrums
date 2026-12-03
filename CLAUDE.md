@@ -16,7 +16,12 @@ runtime dependencies.
   version (click to jump).
 - Notes per song: drum module kit number/name + settings, tab link + tab
   details (shown monospace for ASCII drum tabs), other notes, BPM, time
-  signature, difficulty.
+  signature, drum difficulty (1 Beginner, 2 Intermediate, 3 Advanced;
+  filterable in the library).
+- One-off changes to the live song list go in `server/seed/<name>.json` and
+  are applied once on start by `applyLibraryUpdate` in `db.mjs` (meta flag).
+  `library-2026-12` added 21 songs and set every difficulty. Keep
+  `songs.json` in step so a fresh install matches.
 
 ## Sign-in
 

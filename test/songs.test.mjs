@@ -31,7 +31,8 @@ describe('Songs', () => {
   test('the starter list loads once into a new database', () => {
     const db = openDatabase(':memory:');
     const songs = listSongs(db);
-    assert.equal(songs.length, 47);
+    assert.equal(songs.length, 68);
+    assert.ok(songs.every((s) => s.difficulty >= 1 && s.difficulty <= 3));
     const shoot = songs.find((s) => s.title === 'Shoot to Thrill');
     assert.equal(shoot.video_drumless, 'Qf3IetHh11Q');
   });
@@ -46,8 +47,8 @@ describe('Songs', () => {
     assert.equal(song.video_full, 'auLBLk4ibAk');
     assert.equal(song.bpm, 88);
     assert.equal(song.updated_by, 'Claudio');
-    const edited = updateSong(db, song.id, { ...song, difficulty: 4, tab_url: 'songsterr.com/a/b' }, admin);
-    assert.equal(edited.difficulty, 4);
+    const edited = updateSong(db, song.id, { ...song, difficulty: 3, tab_url: 'songsterr.com/a/b' }, admin);
+    assert.equal(edited.difficulty, 3);
     assert.equal(edited.tab_url, 'https://songsterr.com/a/b');
     assert.equal(listSongs(db)[0].has_notes, true);
   });
@@ -92,4 +93,37 @@ test('a deleted starter song does not come back on restart', async () => {
   db.close();
   assert.equal(listSongs(openDatabase(file)).length, 0);
   rmSync(dir, { recursive: true, force: true });
+});
+
+test('the December library update reaches a library made before it', async () => {
+  const { mkdtempSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'jinx-upd-'));
+  const file = join(dir, 'x.db');
+  const old = openDatabase(file, { seed: false });
+  const t = new Date().toISOString();
+  const add = old.prepare('INSERT INTO songs (title, artist, difficulty, created_at, updated_at) VALUES (?, ?, ?, ?, ?)');
+  add.run('Kickstart my Heart', 'Motley Crue', null, t, t);
+  add.run('Hysteria', 'Def Leppard', 3, t, t); // chosen by hand: must stay
+  add.run('Tom Sawyer', 'Rush', null, t, t); // already there: not added twice
+  old.prepare("INSERT INTO meta (key, value) VALUES ('seeded', ?)").run(t);
+  old.close();
+
+  const db = openDatabase(file);
+  const byTitle = Object.fromEntries(listSongs(db).map((s) => [s.title, s]));
+  assert.equal(byTitle['Kickstart My Heart'].difficulty, 3);
+  assert.equal(byTitle.Hysteria.difficulty, 3);
+  assert.equal(listSongs(db).filter((s) => s.title === 'Tom Sawyer').length, 1);
+  assert.equal(byTitle['Everlong'].video_drumless, '1BSds19RmVc');
+  assert.equal(listSongs(db).length, 3 + 20);
+  db.close();
+  assert.equal(listSongs(openDatabase(file)).length, 23);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('difficulty is Beginner, Intermediate or Advanced', () => {
+  const db = openDatabase(':memory:', { seed: false });
+  assert.throws(() => createSong(db, { title: 'X', artist: 'Y', difficulty: 4 }), /Pick a difficulty/);
+  assert.equal(createSong(db, { title: 'X', artist: 'Y', difficulty: '2' }).difficulty, 2);
 });

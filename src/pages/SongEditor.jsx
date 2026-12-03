@@ -75,10 +75,12 @@ export default function SongEditor({ id }) {
           </label>
           <label>BPM<input inputMode="numeric" value={form.bpm} onChange={set('bpm')} placeholder="120" /></label>
           <label>Time signature<input value={form.time_signature} onChange={set('time_signature')} placeholder="4/4" maxLength={10} /></label>
-          <label>Difficulty
+          <label>Drum difficulty
             <select value={form.difficulty} onChange={set('difficulty')}>
               <option value="">Not set</option>
-              {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} of 5</option>)}
+              <option value="1">Beginner</option>
+              <option value="2">Intermediate</option>
+              <option value="3">Advanced</option>
             </select>
           </label>
         </div>

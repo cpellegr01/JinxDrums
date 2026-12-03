@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { listSongs } from '../api.js';
 import { href, go } from '../router.js';
-import { STATUS_LABELS, thumb } from '../format.js';
+import { STATUS_LABELS, DIFFICULTY_LABELS, thumb } from '../format.js';
 
 const FILTERS = [['all', 'All'], ['ready', 'Ready'], ['learning', 'Learning'], ['wishlist', 'Wish list']];
 
@@ -11,6 +11,7 @@ export default function Library({ me, params }) {
   const [text, setText] = useState(params.q ?? '');
   const status = params.status ?? 'all';
   const artist = params.artist ?? '';
+  const level = params.level ?? '';
 
   useEffect(() => { listSongs().then(setSongs).catch((e) => setError(e.message)); }, []);
 
@@ -27,8 +28,9 @@ export default function Library({ me, params }) {
     const q = text.trim().toLowerCase();
     return (songs ?? []).filter((s) => (status === 'all' || s.status === status)
       && (!artist || s.artist === artist)
+      && (!level || String(s.difficulty) === level)
       && (!q || `${s.title} ${s.artist}`.toLowerCase().includes(q)));
-  }, [songs, text, status, artist]);
+  }, [songs, text, status, artist, level]);
 
   if (error) return <div className="notice error">{error}</div>;
   if (!songs) return <div className="loading">Loading songs…</div>;
@@ -54,10 +56,18 @@ export default function Library({ me, params }) {
             </button>
           ))}
         </div>
+        <div className="selects">
+        <select value={level} onChange={(e) => setParam('level', e.target.value)} aria-label="Drum difficulty">
+          <option value="">Any difficulty</option>
+          <option value="1">Beginner</option>
+          <option value="2">Intermediate</option>
+          <option value="3">Advanced</option>
+        </select>
         <select value={artist} onChange={(e) => setParam('artist', e.target.value)} aria-label="Artist">
           <option value="">All artists</option>
           {artists.map((a) => <option key={a} value={a}>{a}</option>)}
         </select>
+        </div>
       </div>
 
       {shown.length === 0 ? (
@@ -78,6 +88,7 @@ export default function Library({ me, params }) {
                   <strong>{s.title}</strong>
                   <span className="muted">{s.artist}</span>
                   <div className="tags">
+                    {s.difficulty && <span className={`tag level level-${s.difficulty}`}>{DIFFICULTY_LABELS[s.difficulty]}</span>}
                     {s.video_drumless && <span className="tag">Drumless</span>}
                     {s.bpm && <span className="tag">{s.bpm} BPM</span>}
                     {s.kit_number && <span className="tag">Kit {s.kit_number}</span>}

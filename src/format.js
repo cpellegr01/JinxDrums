@@ -1,3 +1,5 @@
+export const DIFFICULTY_LABELS = { 1: 'Beginner', 2: 'Intermediate', 3: 'Advanced' };
+
 export const STATUS_LABELS = { wishlist: 'Wish list', learning: 'Learning', ready: 'Ready' };
 
 export const thumb = (videoId) => (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null);

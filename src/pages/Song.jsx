@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getSong, addMarker, deleteMarker } from '../api.js';
 import { href } from '../router.js';
-import { STATUS_LABELS, clock } from '../format.js';
+import { STATUS_LABELS, DIFFICULTY_LABELS, clock } from '../format.js';
 import Player from '../components/Player.jsx';
 
 const SPEEDS = [0.5, 0.75, 0.85, 1];
@@ -91,7 +91,7 @@ export default function Song({ id, me }) {
         <span className={`status ${song.status}`}>{STATUS_LABELS[song.status]}</span>
         {song.bpm && <span><b>{song.bpm}</b> BPM</span>}
         {song.time_signature && <span><b>{song.time_signature}</b></span>}
-        {song.difficulty && <span>Difficulty <b>{'●'.repeat(song.difficulty)}{'○'.repeat(5 - song.difficulty)}</b></span>}
+        {song.difficulty && <span className={`level level-${song.difficulty}`}>{DIFFICULTY_LABELS[song.difficulty]}</span>}
         {song.kit_number && <span>Kit <b>{song.kit_number}</b>{song.kit_name ? ` · ${song.kit_name}` : ''}</span>}
       </div>
 

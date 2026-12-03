@@ -1,0 +1,341 @@
+{
+ "difficulty": [
+  {
+   "title": "Shoot to Thrill",
+   "difficulty": 1
+  },
+  {
+   "title": "Back in Black",
+   "difficulty": 1
+  },
+  {
+   "title": "Hells Bells",
+   "difficulty": 1
+  },
+  {
+   "title": "Roxanne",
+   "difficulty": 2
+  },
+  {
+   "title": "Spirits in the Material World",
+   "difficulty": 2
+  },
+  {
+   "title": "Invisible Sun",
+   "difficulty": 2
+  },
+  {
+   "title": "Message in a Bottle",
+   "difficulty": 3
+  },
+  {
+   "title": "Every Little Thing She Does",
+   "difficulty": 2
+  },
+  {
+   "title": "In a Big Country",
+   "difficulty": 2
+  },
+  {
+   "title": "Inhaler",
+   "difficulty": 2
+  },
+  {
+   "title": "61 Seconds",
+   "difficulty": 2
+  },
+  {
+   "title": "Mystery Man",
+   "difficulty": 2
+  },
+  {
+   "title": "North American Scum",
+   "difficulty": 1
+  },
+  {
+   "title": "Hysteria",
+   "difficulty": 1
+  },
+  {
+   "title": "Animal",
+   "difficulty": 1
+  },
+  {
+   "title": "Love in an Elevator",
+   "difficulty": 2
+  },
+  {
+   "title": "Livin' on a Prayer",
+   "difficulty": 1
+  },
+  {
+   "title": "Semi-Charmed Life",
+   "difficulty": 2
+  },
+  {
+   "title": "Sussudio",
+   "difficulty": 2
+  },
+  {
+   "title": "Take Me Home",
+   "difficulty": 1
+  },
+  {
+   "title": "Urgent",
+   "difficulty": 1
+  },
+  {
+   "title": "Cradle of Love",
+   "difficulty": 1
+  },
+  {
+   "title": "Stairs",
+   "difficulty": 1
+  },
+  {
+   "title": "Devil Inside",
+   "difficulty": 1
+  },
+  {
+   "title": "Bitter Tears",
+   "difficulty": 1
+  },
+  {
+   "title": "Everybody Wants to Rule the World",
+   "difficulty": 1
+  },
+  {
+   "title": "Jump",
+   "difficulty": 2
+  },
+  {
+   "title": "A Night to Remember",
+   "difficulty": 1
+  },
+  {
+   "title": "The Hardest Button to Button",
+   "difficulty": 1
+  },
+  {
+   "title": "Again",
+   "difficulty": 2
+  },
+  {
+   "title": "Girls, Girls, Girls",
+   "difficulty": 2
+  },
+  {
+   "title": "Kickstart My Heart",
+   "difficulty": 3
+  },
+  {
+   "title": "Dr. Feelgood",
+   "difficulty": 2
+  },
+  {
+   "title": "Mr. Brownstone",
+   "difficulty": 2
+  },
+  {
+   "title": "Paradise City",
+   "difficulty": 2
+  },
+  {
+   "title": "Rocket Queen",
+   "difficulty": 2
+  },
+  {
+   "title": "Found Out About You",
+   "difficulty": 1
+  },
+  {
+   "title": "Hey Jealousy",
+   "difficulty": 1
+  },
+  {
+   "title": "My Own Soul's Warning",
+   "difficulty": 1
+  },
+  {
+   "title": "Enter Sandman",
+   "difficulty": 2
+  },
+  {
+   "title": "Wherever I May Roam",
+   "difficulty": 2
+  },
+  {
+   "title": "Let It Slide",
+   "difficulty": 2
+  },
+  {
+   "title": "Free Fallin'",
+   "difficulty": 1
+  },
+  {
+   "title": "Learning to Fly",
+   "difficulty": 1
+  },
+  {
+   "title": "Too Good to Be True",
+   "difficulty": 1
+  },
+  {
+   "title": "Suicide Blonde",
+   "difficulty": 1
+  },
+  {
+   "title": "Heads Over Heels",
+   "difficulty": 1
+  }
+ ],
+ "add": [
+  {
+   "title": "Tom Sawyer",
+   "artist": "Rush",
+   "video_full": "auLBLk4ibAk",
+   "video_drumless": "Pk-xzEm_rzA",
+   "difficulty": 3
+  },
+  {
+   "title": "Rosanna",
+   "artist": "Toto",
+   "video_full": "qmOLtTGvsbM",
+   "video_drumless": "ALL3BpDvoBA",
+   "difficulty": 3
+  },
+  {
+   "title": "Rock and Roll",
+   "artist": "Led Zeppelin",
+   "video_full": "D2lSwosw9xY",
+   "video_drumless": "6xXWB5exGlU",
+   "difficulty": 3
+  },
+  {
+   "title": "Everlong",
+   "artist": "Foo Fighters",
+   "video_full": "eBG7P-K-r1Y",
+   "video_drumless": "1BSds19RmVc",
+   "difficulty": 2
+  },
+  {
+   "title": "Smells Like Teen Spirit",
+   "artist": "Nirvana",
+   "video_full": "hTWKbfoikeg",
+   "video_drumless": "XlZUaBLeEMw",
+   "difficulty": 2
+  },
+  {
+   "title": "Alive",
+   "artist": "Pearl Jam",
+   "video_full": "qM0zINtulhM",
+   "video_drumless": "RKsLXSRDfVo",
+   "difficulty": 2
+  },
+  {
+   "title": "Separate Ways (Worlds Apart)",
+   "artist": "Journey",
+   "video_full": "LatorN4P9aA",
+   "video_drumless": "kR-4fDrPhI4",
+   "difficulty": 2
+  },
+  {
+   "title": "Eye of the Tiger",
+   "artist": "Survivor",
+   "video_full": "btPJPFnesV4",
+   "video_drumless": "GNlIYPylZRY",
+   "difficulty": 1
+  },
+  {
+   "title": "Another One Bites the Dust",
+   "artist": "Queen",
+   "video_full": "rY0WxgSXdEE",
+   "video_drumless": "JXoAN4QMFDA",
+   "difficulty": 1
+  },
+  {
+   "title": "Sunday Bloody Sunday",
+   "artist": "U2",
+   "video_full": "ewLkmDG6DeM",
+   "video_drumless": "nSKT8MWNypQ",
+   "difficulty": 1
+  },
+  {
+   "title": "Just What I Needed",
+   "artist": "The Cars",
+   "video_full": "TB4gJ7shVD0",
+   "video_drumless": "TMivpVcBVXI",
+   "difficulty": 1
+  },
+  {
+   "title": "Hungry Like the Wolf",
+   "artist": "Duran Duran",
+   "video_full": "oJL-lCzEXgI",
+   "video_drumless": "9-Ss335nqlM",
+   "difficulty": 2
+  },
+  {
+   "title": "Don't You (Forget About Me)",
+   "artist": "Simple Minds",
+   "video_full": "CdqoNKCCt7A",
+   "video_drumless": "KRcHWxgCKdU",
+   "difficulty": 1
+  },
+  {
+   "title": "White Wedding",
+   "artist": "Billy Idol",
+   "video_full": "AAZQaYKZMTI",
+   "video_drumless": "M6gyVBV6dV0",
+   "difficulty": 1
+  },
+  {
+   "title": "Pour Some Sugar on Me",
+   "artist": "Def Leppard",
+   "video_full": "0UIB9Y4OFPs",
+   "video_drumless": "R2GX-gNVhWE",
+   "difficulty": 1
+  },
+  {
+   "title": "You Give Love a Bad Name",
+   "artist": "Bon Jovi",
+   "video_full": "KrZHPOeOxQQ",
+   "video_drumless": "VgZOBpWRksU",
+   "difficulty": 1
+  },
+  {
+   "title": "Panama",
+   "artist": "Van Halen",
+   "video_full": "fuKDBPw8wQA",
+   "video_drumless": "JJ3XByZNXfQ",
+   "difficulty": 2
+  },
+  {
+   "title": "Basket Case",
+   "artist": "Green Day",
+   "video_full": "NUTGr5t3MoY",
+   "video_drumless": "eIdyTINWG78",
+   "difficulty": 2
+  },
+  {
+   "title": "Mr. Brightside",
+   "artist": "The Killers",
+   "video_full": "gGdGFtwCNBE",
+   "video_drumless": "yrb_fOoqcE4",
+   "difficulty": 2
+  },
+  {
+   "title": "I Bet You Look Good on the Dancefloor",
+   "artist": "Arctic Monkeys",
+   "video_full": "pK7egZaT3hs",
+   "video_drumless": "CFOw5pdDFAo",
+   "difficulty": 3
+  },
+  {
+   "title": "In the Air Tonight",
+   "artist": "Phil Collins",
+   "video_full": "YkADj0TPrJA",
+   "video_drumless": "NuDCLLDzZvc",
+   "difficulty": 1
+  }
+ ]
+}
