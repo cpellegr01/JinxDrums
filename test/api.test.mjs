@@ -51,3 +51,16 @@ test('an administrator can add a song', async () => {
   const me = await (await fetch(`${base}/api/me`, { headers: as('administrator') })).json();
   assert.equal(me.canEdit, true);
 });
+
+test('the kick and snare grid saves for an administrator only', async () => {
+  const [song] = await (await fetch(`${base}/api/songs`, { headers: as('member') })).json();
+  const groove = 'x---------x-----x---------x-----' + '----x-------x-------x-------x---';
+  const put = (role, body) => fetch(`${base}/api/songs/${song.id}/groove`, {
+    method: 'PUT', headers: { ...as(role), 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  assert.equal((await put('member', { groove })).status, 403);
+  const saved = await (await put('administrator', { groove })).json();
+  assert.equal(saved.groove, groove);
+  assert.equal((await put('administrator', { groove: 'xx' })).status, 400);
+  assert.equal((await (await put('administrator', { groove: '' })).json()).groove, '');
+});

@@ -4,6 +4,7 @@ import { href } from '../router.js';
 import { STATUS_LABELS, DIFFICULTY_LABELS, clock } from '../format.js';
 import Player from '../components/Player.jsx';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
+import GrooveGrid from '../components/GrooveGrid.jsx';
 import { volumeFor } from '../loudness.js';
 
 /* The listener's own master level, kept on this device. */
@@ -219,6 +220,7 @@ export default function Song({ id, me }) {
           {song.kick && <p className="hihat"><strong>Kick pattern:</strong> {song.kick} <span className="muted small-text">(number of kicks on each beat, 1-2-3-4)</span></p>}
           {song.tab_notes ? <pre className="tab">{song.tab_notes}</pre> : !song.tab_url && !song.hihat && !song.kick && <p className="muted">No tab details yet.</p>}
         </section>
+        <GrooveGrid song={song} canEdit={me.canEdit} onSaved={setSong} />
         <section className={`panel wide ${song.general_notes ? '' : 'blank'}`}>
           <h2>Notes</h2>
           {song.general_notes ? <div className="prose">{song.general_notes}</div> : <p className="muted">No notes yet.</p>}

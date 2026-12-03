@@ -185,3 +185,16 @@ export function setGain(db, songId, body) {
   db.prepare(`UPDATE songs SET ${version}_gain_db = ? WHERE id = ?`).run(Math.round(gain * 2) / 2, Number(songId));
   return getSong(db, songId);
 }
+
+/* The kick and snare grid: two bars of 16th notes per row, saved as one
+ * 64-character string, the 32 kick cells then the 32 snare cells. */
+export const GROOVE_CELLS = 64;
+export function setGroove(db, songId, body) {
+  if (!getSong(db, songId)) throw new ValidationError('That song does not exist.', 404);
+  const groove = String(body?.groove ?? '');
+  if (groove !== '' && !new RegExp(`^[x-]{${GROOVE_CELLS}}$`).test(groove)) {
+    throw new ValidationError('The grid could not be saved. Reload the page and try again.');
+  }
+  db.prepare('UPDATE songs SET groove = ? WHERE id = ?').run(/x/.test(groove) ? groove : '', Number(songId));
+  return getSong(db, songId);
+}

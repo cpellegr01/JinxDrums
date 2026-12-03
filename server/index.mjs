@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { openDatabase, ValidationError } from './db.mjs';
 import { identityFrom, recordVisit, canEdit } from './identity.mjs';
 import {
-  listSongs, getSong, createSong, updateSong, deleteSong, addMarker, deleteMarker, unmeasured, setLoudness, setGain,
+  listSongs, getSong, createSong, updateSong, deleteSong, addMarker, deleteMarker, unmeasured, setLoudness, setGain, setGroove,
 } from './songs.mjs';
 import { fetchLoudness } from './youtube.mjs';
 import { VERSION } from '../src/version.js';
@@ -101,6 +101,9 @@ async function handleApi(req, res, url) {
 
   m = path.match(/^\/api\/songs\/(\d+)\/gain$/);
   if (m && method === 'PUT') return send(res, 200, setGain(db, m[1], await readJson(req)));
+
+  m = path.match(/^\/api\/songs\/(\d+)\/groove$/);
+  if (m && method === 'PUT') return send(res, 200, setGroove(db, m[1], await readJson(req)));
 
   m = path.match(/^\/api\/songs\/(\d+)\/markers$/);
   if (m && method === 'POST') return send(res, 200, addMarker(db, m[1], await readJson(req)));

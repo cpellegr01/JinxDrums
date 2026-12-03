@@ -182,3 +182,21 @@ textarea.mono { font-family: var(--mono); font-size: 0.9rem; white-space: pre; }
   .card-body strong { font-size: 0.92rem; }
   .now { margin-left: 0; }
 }
+
+/* Kick & snare grid: two bars of 16ths. Bars sit side by side when there
+ * is room and stack on a phone; each bar keeps 16 equal columns. */
+.groove-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.groove-head h2 { margin-bottom: 0.4rem; }
+.groove-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin-top: 10px; }
+.groove-row { display: grid; grid-template-columns: 44px repeat(16, minmax(0, 1fr)); gap: 3px; align-items: center; margin-bottom: 4px; }
+.groove-label { font-size: 0.75rem; color: var(--muted); }
+.groove-count { text-align: center; font-size: 0.7rem; color: var(--muted); }
+.groove-count.beat { color: var(--text); font-weight: 700; }
+.groove-cell { height: 30px; min-width: 0; padding: 0; border-radius: 4px; border: 1px solid var(--line); background: #15151b; cursor: pointer; }
+.groove-cell.beat { border-left-color: var(--brass-dim); }
+.groove-cell:disabled { cursor: default; }
+.groove-cell.kick.on { background: var(--brass); border-color: var(--brass); }
+.groove-cell.snare.on { background: var(--magenta); border-color: var(--magenta); }
+.groove-cell:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+@media (max-width: 1000px) { .groove-bars { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .groove-row { grid-template-columns: 36px repeat(16, minmax(0, 1fr)); gap: 2px; } .groove-cell { height: 28px; } }

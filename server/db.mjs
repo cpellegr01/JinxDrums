@@ -33,6 +33,8 @@ const ADDED_COLUMNS = [
   ['songs', 'sound_crash', "TEXT NOT NULL DEFAULT ''"],
   /* Kicks on each beat of the bar, e.g. 1-0-2-0. AI to start with. */
   ['songs', 'kick', "TEXT NOT NULL DEFAULT ''"],
+  /* Two bars of 16ths: 32 kick cells then 32 snare cells, 'x' or '-'. */
+  ['songs', 'groove', "TEXT NOT NULL DEFAULT ''"],
 ];
 
 export function openDatabase(path = DEFAULT_DB_PATH, { seed = true } = {}) {
