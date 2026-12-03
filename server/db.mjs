@@ -48,6 +48,7 @@ export function openDatabase(path = DEFAULT_DB_PATH, { seed = true } = {}) {
     seedSongs(db);
     applyLibraryUpdate(db, 'library-2026-12');
     applySongUpdate(db, 'library-2026-12b');
+    applySongUpdate(db, 'library-2026-12c'); // live and fake uploads swapped for album recordings
   }
   return db;
 }

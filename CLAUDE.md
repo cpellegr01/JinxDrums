@@ -24,7 +24,12 @@ runtime dependencies.
   `library-2026-12b` (applied by `applySongUpdate`) swapped music videos for
   studio-audio uploads, fixed three wrong titles/artists, and filled tab
   links, hi-hat notes and TD-50X sound tips where empty. Keep `songs.json`
-  in step so a fresh install matches.
+  in step so a fresh install matches. `library-2026-12c` replaced ten picks that
+  turned out to be live, re-recorded or music-video versions.
+- Videos must be the studio album recording by the real band: no live
+  albums (check a Topic track's album line), no covers or re-records, no
+  music videos with a story intro. Fan "HQ audio" uploads of the album
+  track are fine when no official one exists.
 - Equal volume: `server/youtube.mjs` reads YouTube's loudness figure for each
   video (on save, and for any unmeasured song at start), `src/loudness.js`
   turns it into a player volume aimed at `TARGET_LKFS`. YouTube never turns a
