@@ -12,7 +12,7 @@ let server; let dir;
 before(async () => {
   dir = mkdtempSync(join(tmpdir(), 'jinx-'));
   server = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', 'server/index.mjs'], {
-    env: { ...process.env, PORT: String(PORT), JINX_DB: join(dir, 'test.db'), JINX_DEV_USER: '' },
+    env: { ...process.env, PORT: String(PORT), JINX_DB: join(dir, 'test.db'), JINX_DEV_USER: '', JINX_MEASURE: '0' },
     stdio: 'ignore',
   });
   for (let i = 0; i < 50; i++) {

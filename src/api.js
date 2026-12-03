@@ -23,3 +23,4 @@ export const updateSong = (id, song) => request(`/songs/${id}`, json('PUT', song
 export const deleteSong = (id) => request(`/songs/${id}`, { method: 'DELETE' });
 export const addMarker = (id, marker) => request(`/songs/${id}/markers`, json('POST', marker));
 export const deleteMarker = (id, markerId) => request(`/songs/${id}/markers/${markerId}`, { method: 'DELETE' });
+export const setGain = (id, body) => request(`/songs/${id}/gain`, json('PUT', body));

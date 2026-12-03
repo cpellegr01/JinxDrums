@@ -20,8 +20,18 @@ runtime dependencies.
   filterable in the library).
 - One-off changes to the live song list go in `server/seed/<name>.json` and
   are applied once on start by `applyLibraryUpdate` in `db.mjs` (meta flag).
-  `library-2026-12` added 41 songs and set every difficulty. Keep
-  `songs.json` in step so a fresh install matches.
+  `library-2026-12` added 41 songs and set every difficulty.
+  `library-2026-12b` (applied by `applySongUpdate`) swapped music videos for
+  studio-audio uploads, fixed three wrong titles/artists, and filled tab
+  links, hi-hat notes and TD-50X sound tips where empty. Keep `songs.json`
+  in step so a fresh install matches.
+- Equal volume: `server/youtube.mjs` reads YouTube's loudness figure for each
+  video (on save, and for any unmeasured song at start), `src/loudness.js`
+  turns it into a player volume aimed at `TARGET_LKFS`. YouTube never turns a
+  quiet video up, so the target sits below most songs. Admins trim per
+  version (Level −/+); listeners have a master slider.
+- Claudio's module is a Roland TD-50X. Sound tips use names from Roland's
+  TD-50X Data List (Instrument List); they are AI suggestions he can edit.
 
 ## Sign-in
 

@@ -75,6 +75,10 @@ function clean(body) {
     module_notes: text(body.module_notes, 20000, 'Module notes'),
     tab_notes: text(body.tab_notes, 50000, 'Tab notes'),
     general_notes: text(body.general_notes, 20000, 'Notes'),
+    hihat: text(body.hihat, 500, 'The hi-hat note'),
+    sound_kick: text(body.sound_kick, 200, 'The kick sound'),
+    sound_snare: text(body.sound_snare, 200, 'The snare sound'),
+    sound_crash: text(body.sound_crash, 200, 'The crash sound'),
   };
 }
 
@@ -88,7 +92,8 @@ function difficulty(v) {
 }
 
 const FIELDS = ['title', 'artist', 'video_full', 'video_drumless', 'bpm', 'time_signature', 'status', 'difficulty',
-  'kit_number', 'kit_name', 'tab_url', 'module_notes', 'tab_notes', 'general_notes'];
+  'kit_number', 'kit_name', 'tab_url', 'module_notes', 'tab_notes', 'general_notes',
+  'hihat', 'sound_kick', 'sound_snare', 'sound_crash'];
 
 export function listSongs(db) {
   return db.prepare(`SELECT s.id, s.title, s.artist, s.video_full, s.video_drumless, s.bpm, s.status, s.difficulty,
@@ -116,8 +121,17 @@ export function createSong(db, body, person) {
 }
 
 export function updateSong(db, id, body, person) {
-  if (!getSong(db, id)) throw new ValidationError('That song does not exist.', 404);
+  const before = getSong(db, id);
+  if (!before) throw new ValidationError('That song does not exist.', 404);
   const s = clean(body);
+  /* A different video is a different recording: its loudness is unknown
+   * until measured again, and a trim set for the old one no longer fits. */
+  if (s.video_full !== before.video_full) {
+    db.prepare('UPDATE songs SET full_loudness = NULL, full_gain_db = 0 WHERE id = ?').run(before.id);
+  }
+  if (s.video_drumless !== before.video_drumless) {
+    db.prepare('UPDATE songs SET drumless_loudness = NULL, drumless_gain_db = 0 WHERE id = ?').run(before.id);
+  }
   db.prepare(`UPDATE songs SET ${FIELDS.map((f) => `${f} = ?`).join(', ')}, updated_at = ?, updated_by = ? WHERE id = ?`)
     .run(...FIELDS.map((f) => s[f]), now(), person?.display_name || person?.email || null, Number(id));
   return getSong(db, id);
@@ -143,5 +157,30 @@ export function addMarker(db, songId, body) {
 export function deleteMarker(db, songId, markerId) {
   const { changes } = db.prepare('DELETE FROM markers WHERE id = ? AND song_id = ?').run(Number(markerId), Number(songId));
   if (!changes) throw new ValidationError('That marker does not exist.', 404);
+  return getSong(db, songId);
+}
+
+/* Songs with a video whose loudness has not been measured yet. */
+export function unmeasured(db) {
+  return db.prepare(`SELECT id, video_full, video_drumless,
+      (video_full IS NOT NULL AND full_loudness IS NULL) AS need_full,
+      (video_drumless IS NOT NULL AND drumless_loudness IS NULL) AS need_drumless
+    FROM songs
+    WHERE (video_full IS NOT NULL AND full_loudness IS NULL)
+       OR (video_drumless IS NOT NULL AND drumless_loudness IS NULL)`).all();
+}
+
+/* Records a measurement, but only if the song still holds that video. */
+export function setLoudness(db, songId, version, videoId, lkfs) {
+  const col = version === 'drumless' ? 'drumless' : 'full';
+  db.prepare(`UPDATE songs SET ${col}_loudness = ? WHERE id = ? AND video_${col} = ?`).run(lkfs, Number(songId), videoId);
+}
+
+export function setGain(db, songId, body) {
+  if (!getSong(db, songId)) throw new ValidationError('That song does not exist.', 404);
+  const version = body.version === 'drumless' ? 'drumless' : 'full';
+  const gain = Number(body.gainDb);
+  if (!Number.isFinite(gain) || gain < -20 || gain > 20) throw new ValidationError('The volume trim must be between -20 and +20 dB.');
+  db.prepare(`UPDATE songs SET ${version}_gain_db = ? WHERE id = ?`).run(Math.round(gain * 2) / 2, Number(songId));
   return getSong(db, songId);
 }

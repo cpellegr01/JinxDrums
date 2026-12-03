@@ -127,3 +127,34 @@ test('difficulty is Beginner, Intermediate or Advanced', () => {
   assert.throws(() => createSong(db, { title: 'X', artist: 'Y', difficulty: 4 }), /Pick a difficulty/);
   assert.equal(createSong(db, { title: 'X', artist: 'Y', difficulty: '2' }).difficulty, 2);
 });
+
+test('the song-version update swaps only untouched videos and fills only empty notes', async () => {
+  const { mkdtempSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'jinx-vid-'));
+  const file = join(dir, 'x.db');
+  const old = openDatabase(file, { seed: false });
+  const t = new Date().toISOString();
+  const add = old.prepare(`INSERT INTO songs (title, artist, video_full, tab_url, difficulty, created_at, updated_at)
+    VALUES (?, ?, ?, ?, 2, ?, ?)`);
+  add.run('Back in Black', 'AC/DC', 'kYzbBPzyWrc', null, t, t); // seeded video: swapped
+  add.run('Hells Bells', 'AC/DC', 'aaaaaaaaaaa', 'https://example.com/mine', t, t); // chosen by hand: kept
+  add.run('Let It Slide', 'Goo Goo Dolls', 'yP4qdefD2To', null, t, t); // wrong title: renamed
+  for (const key of ['seeded', 'library-2026-12']) old.prepare('INSERT INTO meta (key, value) VALUES (?, ?)').run(key, t);
+  old.close();
+
+  const db = openDatabase(file);
+  const byTitle = Object.fromEntries(listSongs(db).map((s) => [s.title, getSong(db, s.id)]));
+  assert.equal(byTitle['Back in Black'].video_full, 'EBcW4KRXo94');
+  assert.equal(typeof byTitle['Back in Black'].full_loudness, 'number');
+  assert.match(byTitle['Back in Black'].tab_url, /songsterr\.com/);
+  assert.ok(byTitle['Back in Black'].hihat);
+  assert.ok(byTitle['Back in Black'].sound_kick);
+  assert.equal(byTitle['Hells Bells'].video_full, 'aaaaaaaaaaa');
+  assert.equal(byTitle['Hells Bells'].tab_url, 'https://example.com/mine');
+  assert.equal(byTitle.Slide.artist, 'Goo Goo Dolls');
+  assert.equal(byTitle.Slide.video_full, 'dRP6I6dy_V4');
+  db.close();
+  rmSync(dir, { recursive: true, force: true });
+});

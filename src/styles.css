@@ -91,6 +91,14 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--brass); out
 .status.learning { color: var(--learning); }
 .status.wishlist { color: var(--wishlist); }
 
+/* Breadcrumbs */
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; padding: 0; font-size: 0.9rem; color: var(--muted); }
+.crumbs li + li::before { content: '›'; margin-right: 6px; color: var(--line); }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--brass); }
+.crumbs [aria-current] { color: var(--text); }
+input[type="range"] { width: 110px; padding: 0; accent-color: var(--brass); background: none; border: 0; }
+
 /* Song */
 .back { display: inline-block; color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
 .song-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
@@ -149,6 +157,11 @@ textarea { resize: vertical; }
 textarea.mono { font-family: var(--mono); font-size: 0.9rem; white-space: pre; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
 .row.four { grid-template-columns: repeat(4, 1fr); }
+.row.three { grid-template-columns: repeat(3, 1fr); }
+.sounds { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 10px; }
+.sounds dt { color: var(--muted, #8a94a0); }
+.sounds dd { margin: 0; font-weight: 600; }
+.hihat { margin: 0 0 10px; }
 .hint { margin: 0; color: var(--muted); font-size: 0.85rem; }
 .preview { width: 160px; border-radius: 6px; margin-top: 6px; }
 .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -162,7 +175,7 @@ textarea.mono { font-family: var(--mono); font-size: 0.9rem; white-space: pre; }
   .brand img { height: 52px; margin: -8px 0; }
   main { padding: 16px 16px 40px; }
   h1 { font-size: 1.5rem; }
-  .row, .row.four { grid-template-columns: 1fr; }
+  .row, .row.four, .row.three { grid-template-columns: 1fr; }
   .search { max-width: none; }
   .selects, .filters select { width: 100%; }
   .grid { grid-template-columns: 1fr 1fr; gap: 12px; }

@@ -18,7 +18,20 @@ export class ValidationError extends Error {
 }
 
 /* [table, column, definition] for columns added after the first release. */
-const ADDED_COLUMNS = [];
+const ADDED_COLUMNS = [
+  /* Loudness YouTube measured for each video, in LKFS (server/youtube.mjs). */
+  ['songs', 'full_loudness', 'REAL'],
+  ['songs', 'drumless_loudness', 'REAL'],
+  /* Per-version volume trim in dB, set by an administrator by ear. */
+  ['songs', 'full_gain_db', 'REAL NOT NULL DEFAULT 0'],
+  ['songs', 'drumless_gain_db', 'REAL NOT NULL DEFAULT 0'],
+  /* What the hi-hat plays, and which module sounds suit the song. Written
+   * by AI to start with; an administrator can change them. */
+  ['songs', 'hihat', "TEXT NOT NULL DEFAULT ''"],
+  ['songs', 'sound_kick', "TEXT NOT NULL DEFAULT ''"],
+  ['songs', 'sound_snare', "TEXT NOT NULL DEFAULT ''"],
+  ['songs', 'sound_crash', "TEXT NOT NULL DEFAULT ''"],
+];
 
 export function openDatabase(path = DEFAULT_DB_PATH, { seed = true } = {}) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
@@ -34,8 +47,46 @@ export function openDatabase(path = DEFAULT_DB_PATH, { seed = true } = {}) {
   if (seed) {
     seedSongs(db);
     applyLibraryUpdate(db, 'library-2026-12');
+    applySongUpdate(db, 'library-2026-12b');
   }
   return db;
+}
+
+/* A one-off update, applied once (meta flag), in three parts:
+ * - videos: replaces a song's full-song video only while it still holds the
+ *   `old` id it was seeded with, so a video an administrator has since chosen
+ *   is left alone. Loudness comes with it.
+ * - renames: corrects a title or artist, matched on both, ignoring case.
+ * - notes: tab link, hi-hat and module sound suggestions, matched on title.
+ *   Each is filled in only where the field is still empty. */
+function applySongUpdate(db, name) {
+  if (db.prepare('SELECT 1 FROM meta WHERE key = ?').get(name)) return;
+  const update = JSON.parse(readFileSync(join(HERE, 'seed', `${name}.json`), 'utf8'));
+  const now = new Date().toISOString();
+  db.exec('BEGIN');
+  try {
+    const swap = db.prepare(`UPDATE songs SET video_full = ?, full_loudness = ? WHERE video_full = ?`);
+    const full = db.prepare(`UPDATE songs SET full_loudness = ? WHERE video_full = ?`);
+    const drumless = db.prepare(`UPDATE songs SET drumless_loudness = ? WHERE video_drumless = ?`);
+    for (const v of update.videos ?? []) {
+      if (v.old && v.old !== v.video_full) swap.run(v.video_full, v.full_loudness ?? null, v.old);
+      full.run(v.full_loudness ?? null, v.video_full); // a fresh install already has the new id
+      if (v.video_drumless && v.drumless_loudness != null) drumless.run(v.drumless_loudness, v.video_drumless);
+    }
+    const rename = db.prepare(`UPDATE songs SET title = ?, artist = ?
+      WHERE lower(title) = lower(?) AND lower(artist) = lower(?)`);
+    for (const r of update.renames ?? []) rename.run(r.new_title, r.new_artist, r.title, r.artist);
+    for (const field of ['tab_url', 'hihat', 'sound_kick', 'sound_snare', 'sound_crash']) {
+      const fill = db.prepare(`UPDATE songs SET ${field} = ?
+        WHERE lower(title) = lower(?) AND (${field} IS NULL OR ${field} = '')`);
+      for (const n of update.notes ?? []) if (n[field]) fill.run(n[field], n.title);
+    }
+    db.prepare('INSERT INTO meta (key, value) VALUES (?, ?)').run(name, now);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
 }
 
 /* A one-off change to the song list, applied once (meta flag). Titles are

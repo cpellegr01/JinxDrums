@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { getSong, createSong, updateSong, deleteSong } from '../api.js';
 import { href, go } from '../router.js';
 import { thumb } from '../format.js';
+import Breadcrumbs from '../components/Breadcrumbs.jsx';
 
 const BLANK = {
   title: '', artist: '', video_full: '', video_drumless: '', bpm: '', time_signature: '', status: 'learning',
   difficulty: '', kit_number: '', kit_name: '', tab_url: '', module_notes: '', tab_notes: '', general_notes: '',
+  hihat: '', sound_kick: '', sound_snare: '', sound_crash: '',
 };
 
 /* The id part of a pasted link, for the preview only; the server does the
@@ -55,7 +57,9 @@ export default function SongEditor({ id }) {
 
   return (
     <form className="editor" onSubmit={save}>
-      <a className="back" href={id ? href('song', id) : href('library')}>← {id ? 'Back to the song' : 'Library'}</a>
+      <Breadcrumbs items={id
+        ? [{ label: form.artist, href: href('library', null, { artist: form.artist }) }, { label: form.title, href: href('song', id) }, { label: 'Edit' }]
+        : [{ label: 'Add a song' }]} />
       <h1>{id ? `Edit ${form.title || 'song'}` : 'Add a song'}</h1>
       {error && <div className="notice error">{error}</div>}
 
@@ -107,6 +111,11 @@ export default function SongEditor({ id }) {
           <label>Kit number<input value={form.kit_number} onChange={set('kit_number')} placeholder="e.g. 042 or User 12" maxLength={40} /></label>
           <label>Kit name<input value={form.kit_name} onChange={set('kit_name')} placeholder="e.g. Rock Arena" maxLength={100} /></label>
         </div>
+        <div className="row three">
+          <label>Kick sound<input value={form.sound_kick} onChange={set('sound_kick')} placeholder="e.g. 7 Big K" maxLength={200} /></label>
+          <label>Snare sound<input value={form.sound_snare} onChange={set('sound_snare')} placeholder="e.g. 123 Rock S" maxLength={200} /></label>
+          <label>Crash sound<input value={form.sound_crash} onChange={set('sound_crash')} placeholder="e.g. 346 Rock16Cr" maxLength={200} /></label>
+        </div>
         <label>Module settings
           <textarea rows={6} value={form.module_notes} onChange={set('module_notes')}
             placeholder={'Snare: tuning +2, muffle 1\nRide: swap to Bright Ride\nClick: 116, 1 bar count-in'} />
@@ -116,6 +125,7 @@ export default function SongEditor({ id }) {
       <fieldset>
         <legend>From the drum tab</legend>
         <label>Link to the tab<input value={form.tab_url} onChange={set('tab_url')} placeholder="https://www.songsterr.com/…" /></label>
+        <label>Hi-hat<input value={form.hihat} onChange={set('hihat')} placeholder="e.g. Steady 8ths, open on the &amp; of 4 in the chorus" maxLength={500} /></label>
         <label>Tab details
           <textarea className="mono" rows={10} value={form.tab_notes} onChange={set('tab_notes')}
             placeholder={'Intro: 4 bars hats only\nVerse groove:\nHH |x-x-x-x-x-x-x-x-|\nSD |----o-------o---|\nBD |o-------o-o-----|'} />

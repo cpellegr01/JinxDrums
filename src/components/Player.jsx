@@ -18,11 +18,15 @@ function loadApi() {
   return apiPromise;
 }
 
-const Player = forwardRef(function Player({ videoId, onTime, onState }, ref) {
+const Player = forwardRef(function Player({ videoId, volume = 100, onTime, onState }, ref) {
   const holder = useRef(null);
   const player = useRef(null);
   const ready = useRef(false);
   const pending = useRef(null);
+  const volumeRef = useRef(volume);
+  volumeRef.current = volume;
+
+  useEffect(() => { if (ready.current) player.current.setVolume(volume); }, [volume]);
 
   useImperativeHandle(ref, () => ({
     time: () => (ready.current ? player.current.getCurrentTime() : 0),
@@ -54,13 +58,19 @@ const Player = forwardRef(function Player({ videoId, onTime, onState }, ref) {
         events: {
           onReady: () => {
             ready.current = true;
+            player.current.setVolume(volumeRef.current);
             if (pending.current) {
               player.current.loadVideoById({ videoId: pending.current.id, startSeconds: pending.current.start });
               pending.current = null;
             }
             timer = setInterval(() => onTime?.(player.current.getCurrentTime()), 250);
           },
-          onStateChange: (e) => onState?.(e.data),
+          /* Loading another video can reset the volume; set it again
+           * whenever playback starts. */
+          onStateChange: (e) => {
+            if (e.data === 1) player.current.setVolume(volumeRef.current);
+            onState?.(e.data);
+          },
         },
       });
     });

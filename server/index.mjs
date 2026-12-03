@@ -11,7 +11,10 @@ import { join, extname, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDatabase, ValidationError } from './db.mjs';
 import { identityFrom, recordVisit, canEdit } from './identity.mjs';
-import { listSongs, getSong, createSong, updateSong, deleteSong, addMarker, deleteMarker } from './songs.mjs';
+import {
+  listSongs, getSong, createSong, updateSong, deleteSong, addMarker, deleteMarker, unmeasured, setLoudness, setGain,
+} from './songs.mjs';
+import { fetchLoudness } from './youtube.mjs';
 import { VERSION } from '../src/version.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -75,18 +78,29 @@ async function handleApi(req, res, url) {
   }
 
   if (path === '/api/songs' && method === 'GET') return send(res, 200, listSongs(db));
-  if (path === '/api/songs' && method === 'POST') return send(res, 201, createSong(db, await readJson(req), person));
+  if (path === '/api/songs' && method === 'POST') {
+    const song = createSong(db, await readJson(req), person);
+    await measureSong(song.id);
+    return send(res, 201, getSong(db, song.id));
+  }
 
   let m = path.match(/^\/api\/songs\/(\d+)$/);
   if (m && method === 'GET') {
     const song = getSong(db, m[1]);
     return song ? send(res, 200, song) : send(res, 404, { error: 'That song does not exist.' });
   }
-  if (m && method === 'PUT') return send(res, 200, updateSong(db, m[1], await readJson(req), person));
+  if (m && method === 'PUT') {
+    updateSong(db, m[1], await readJson(req), person);
+    await measureSong(m[1]);
+    return send(res, 200, getSong(db, m[1]));
+  }
   if (m && method === 'DELETE') {
     deleteSong(db, m[1]);
     return send(res, 200, { ok: true });
   }
+
+  m = path.match(/^\/api\/songs\/(\d+)\/gain$/);
+  if (m && method === 'PUT') return send(res, 200, setGain(db, m[1], await readJson(req)));
 
   m = path.match(/^\/api\/songs\/(\d+)\/markers$/);
   if (m && method === 'POST') return send(res, 200, addMarker(db, m[1], await readJson(req)));
@@ -94,6 +108,25 @@ async function handleApi(req, res, url) {
   if (m && method === 'DELETE') return send(res, 200, deleteMarker(db, m[1], m[2]));
 
   return send(res, 404, { error: 'No such endpoint.' });
+}
+
+/* Ask YouTube how loud a song's videos are, for any not yet measured. */
+const MEASURE = process.env.JINX_MEASURE !== '0';
+async function measureSong(id) {
+  if (!MEASURE) return;
+  const row = unmeasured(db).find((r) => r.id === Number(id));
+  if (!row) return;
+  if (row.need_full) setLoudness(db, row.id, 'full', row.video_full, await fetchLoudness(row.video_full));
+  if (row.need_drumless) setLoudness(db, row.id, 'drumless', row.video_drumless, await fetchLoudness(row.video_drumless));
+}
+
+/* On start, fill in any loudness still missing, slowly, in the background.
+ * Off when JINX_MEASURE=0 (the tests). */
+async function measureMissing() {
+  for (const row of unmeasured(db)) {
+    await measureSong(row.id);
+    await new Promise((r) => setTimeout(r, 1500));
+  }
 }
 
 async function serveStatic(res, pathname) {
@@ -118,4 +151,5 @@ createServer(async (req, res) => {
   }
 }).listen(PORT, HOST, () => {
   console.log(`Jinx Drums API listening on http://${HOST}:${PORT}`);
+  if (MEASURE) measureMissing().catch((e) => console.error('Loudness check failed:', e.message));
 });

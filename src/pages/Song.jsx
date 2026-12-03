@@ -1,8 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { getSong, addMarker, deleteMarker } from '../api.js';
+import { getSong, addMarker, deleteMarker, setGain } from '../api.js';
 import { href } from '../router.js';
 import { STATUS_LABELS, DIFFICULTY_LABELS, clock } from '../format.js';
 import Player from '../components/Player.jsx';
+import Breadcrumbs from '../components/Breadcrumbs.jsx';
+import { volumeFor } from '../loudness.js';
+
+/* The listener's own master level, kept on this device. */
+const MASTER_KEY = 'jinx.masterVolume';
+const readMaster = () => {
+  try { const v = Number(localStorage.getItem(MASTER_KEY)); return v >= 5 && v <= 100 ? v : 100; } catch { return 100; }
+};
 
 const SPEEDS = [0.5, 0.75, 0.85, 1];
 
@@ -15,6 +23,7 @@ export default function Song({ id, me }) {
   const [loop, setLoop] = useState({ a: null, b: null, on: false });
   const [label, setLabel] = useState('');
   const [busy, setBusy] = useState(false);
+  const [master, setMaster] = useState(readMaster);
   const player = useRef(null);
   const loopRef = useRef(loop);
   loopRef.current = loop;
@@ -69,17 +78,32 @@ export default function Song({ id, me }) {
     try { setSong(await deleteMarker(song.id, markerId)); } catch (err) { setError(err.message); }
   };
 
+  const changeMaster = (v) => {
+    setMaster(v);
+    try { localStorage.setItem(MASTER_KEY, String(v)); } catch { /* storage off */ }
+  };
+
+  const trim = async (delta) => {
+    const key = version === 'full' ? 'full_gain_db' : 'drumless_gain_db';
+    try { setSong(await setGain(song.id, { version, gainDb: (song[key] ?? 0) + delta })); } catch (err) { setError(err.message); }
+  };
+
   if (error && !song) return <div className="notice error">{error}</div>;
   if (!song) return <div className="loading">Loading…</div>;
 
   const videoId = version === 'full' ? song.video_full : song.video_drumless;
+  const loudness = version === 'full' ? song.full_loudness : song.drumless_loudness;
+  const gainDb = (version === 'full' ? song.full_gain_db : song.drumless_gain_db) ?? 0;
+  const songVolume = volumeFor(loudness, gainDb);
+  const volume = Math.max(1, Math.round(songVolume * master / 100));
   const markers = song.markers.filter((m) => m.version === version);
-  const hasModule = song.kit_number || song.kit_name || song.module_notes;
-  const hasTab = song.tab_url || song.tab_notes;
+  const hasSounds = song.sound_kick || song.sound_snare || song.sound_crash;
+  const hasModule = song.kit_number || song.kit_name || song.module_notes || hasSounds;
+  const hasTab = song.tab_url || song.tab_notes || song.hihat;
 
   return (
     <article className="song">
-      <a className="back" href={href('library')}>← Library</a>
+      <Breadcrumbs items={[{ label: song.artist, href: href('library', null, { artist: song.artist }) }, { label: song.title }]} />
       <div className="song-head">
         <div>
           <h1>{song.title}</h1>
@@ -105,7 +129,7 @@ export default function Song({ id, me }) {
               <button type="button" className={version === 'drumless' ? 'on' : ''} onClick={() => switchVersion('drumless')}>Drumless</button>
             </div>
           )}
-          {videoId ? <Player ref={player} videoId={videoId} onTime={onTime} /> : <div className="player-frame empty-video">No video added yet.</div>}
+          {videoId ? <Player ref={player} videoId={videoId} volume={volume} onTime={onTime} /> : <div className="player-frame empty-video">No video added yet.</div>}
 
           {videoId && (
             <div className="practice">
@@ -132,6 +156,19 @@ export default function Song({ id, me }) {
                   <button type="button" className="link" onClick={() => setLoop({ a: null, b: null, on: false })}>Clear</button>
                 )}
               </div>
+              <div className="control">
+                <span className="control-label">Volume</span>
+                <input type="range" min="5" max="100" step="5" value={master} onChange={(e) => changeMaster(Number(e.target.value))} aria-label="Volume" />
+                <span className="small-text muted">{master}%</span>
+              </div>
+              {me.canEdit && (
+                <div className="control" title="Make this song louder or quieter than the others. Saved for everyone.">
+                  <span className="control-label">Level</span>
+                  <button type="button" className="btn small ghost" onClick={() => trim(-1)} aria-label="Quieter">−</button>
+                  <span className="small-text">{gainDb > 0 ? '+' : ''}{gainDb} dB</span>
+                  <button type="button" className="btn small ghost" onClick={() => trim(1)} disabled={songVolume >= 100} aria-label="Louder">+</button>
+                </div>
+              )}
               <span className="now">{clock(time)}</span>
             </div>
           )}
@@ -165,12 +202,21 @@ export default function Song({ id, me }) {
           {song.kit_number || song.kit_name ? (
             <p className="kit">{song.kit_number && <span className="kit-no">{song.kit_number}</span>}{song.kit_name}</p>
           ) : null}
-          {song.module_notes ? <div className="prose">{song.module_notes}</div> : !song.kit_number && !song.kit_name && <p className="muted">No module settings yet.</p>}
+          {hasSounds && (
+            <dl className="sounds">
+              {song.sound_kick && <><dt>Kick</dt><dd>{song.sound_kick}</dd></>}
+              {song.sound_snare && <><dt>Snare</dt><dd>{song.sound_snare}</dd></>}
+              {song.sound_crash && <><dt>Crash</dt><dd>{song.sound_crash}</dd></>}
+            </dl>
+          )}
+          {hasSounds && <p className="muted small-text">Sound tips for the Roland TD-50X, suggested by AI.</p>}
+          {song.module_notes ? <div className="prose">{song.module_notes}</div> : !hasModule && <p className="muted">No module settings yet.</p>}
         </section>
         <section className={`panel ${hasTab ? '' : 'blank'}`}>
           <h2>From the tab</h2>
-          {song.tab_url && <p><a href={song.tab_url} target="_blank" rel="noreferrer noopener">Open the tab ↗</a></p>}
-          {song.tab_notes ? <pre className="tab">{song.tab_notes}</pre> : !song.tab_url && <p className="muted">No tab details yet.</p>}
+          {song.tab_url && <p><a href={song.tab_url} target="_blank" rel="noreferrer noopener">Open the drum tab ↗</a></p>}
+          {song.hihat && <p className="hihat"><strong>Hi-hat:</strong> {song.hihat}</p>}
+          {song.tab_notes ? <pre className="tab">{song.tab_notes}</pre> : !song.tab_url && !song.hihat && <p className="muted">No tab details yet.</p>}
         </section>
         <section className={`panel wide ${song.general_notes ? '' : 'blank'}`}>
           <h2>Notes</h2>

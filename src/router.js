@@ -25,3 +25,13 @@ export const href = (page, id, params) => {
 };
 
 export const go = (page, id, params) => { window.location.hash = href(page, id, params); };
+
+/* The library view last shown (search, filters), so "Library" in the
+ * breadcrumbs returns to it rather than to an unfiltered list. */
+const LAST_LIBRARY = 'jinx.lastLibrary';
+export function rememberLibrary(hash = window.location.hash) {
+  try { sessionStorage.setItem(LAST_LIBRARY, hash || '#/library'); } catch { /* storage off */ }
+}
+export function libraryHref() {
+  try { return sessionStorage.getItem(LAST_LIBRARY) || '#/library'; } catch { return '#/library'; }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { listSongs } from '../api.js';
-import { href, go } from '../router.js';
+import { href, go, rememberLibrary } from '../router.js';
 import { STATUS_LABELS, DIFFICULTY_LABELS, thumb } from '../format.js';
 
 const FILTERS = [['all', 'All'], ['ready', 'Ready'], ['learning', 'Learning'], ['wishlist', 'Wish list']];
@@ -14,6 +14,7 @@ export default function Library({ me, params }) {
   const level = params.level ?? '';
 
   useEffect(() => { listSongs().then(setSongs).catch((e) => setError(e.message)); }, []);
+  useEffect(() => { rememberLibrary(); }, [params]);
 
   const setParam = (key, value) => {
     const next = { ...params, [key]: value };
