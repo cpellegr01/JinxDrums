@@ -31,6 +31,8 @@ const ADDED_COLUMNS = [
   ['songs', 'sound_kick', "TEXT NOT NULL DEFAULT ''"],
   ['songs', 'sound_snare', "TEXT NOT NULL DEFAULT ''"],
   ['songs', 'sound_crash', "TEXT NOT NULL DEFAULT ''"],
+  /* Kicks on each beat of the bar, e.g. 1-0-2-0. AI to start with. */
+  ['songs', 'kick', "TEXT NOT NULL DEFAULT ''"],
 ];
 
 export function openDatabase(path = DEFAULT_DB_PATH, { seed = true } = {}) {
@@ -49,6 +51,7 @@ export function openDatabase(path = DEFAULT_DB_PATH, { seed = true } = {}) {
     applyLibraryUpdate(db, 'library-2026-12');
     applySongUpdate(db, 'library-2026-12b');
     applySongUpdate(db, 'library-2026-12c'); // live and fake uploads swapped for album recordings
+    applySongUpdate(db, 'library-2026-12d'); // kick pattern for every song
   }
   return db;
 }
@@ -77,7 +80,7 @@ function applySongUpdate(db, name) {
     const rename = db.prepare(`UPDATE songs SET title = ?, artist = ?
       WHERE lower(title) = lower(?) AND lower(artist) = lower(?)`);
     for (const r of update.renames ?? []) rename.run(r.new_title, r.new_artist, r.title, r.artist);
-    for (const field of ['tab_url', 'hihat', 'sound_kick', 'sound_snare', 'sound_crash']) {
+    for (const field of ['tab_url', 'hihat', 'kick', 'sound_kick', 'sound_snare', 'sound_crash']) {
       const fill = db.prepare(`UPDATE songs SET ${field} = ?
         WHERE lower(title) = lower(?) AND (${field} IS NULL OR ${field} = '')`);
       for (const n of update.notes ?? []) if (n[field]) fill.run(n[field], n.title);

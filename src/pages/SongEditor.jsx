@@ -7,7 +7,7 @@ import Breadcrumbs from '../components/Breadcrumbs.jsx';
 const BLANK = {
   title: '', artist: '', video_full: '', video_drumless: '', bpm: '', time_signature: '', status: 'learning',
   difficulty: '', kit_number: '', kit_name: '', tab_url: '', module_notes: '', tab_notes: '', general_notes: '',
-  hihat: '', sound_kick: '', sound_snare: '', sound_crash: '',
+  hihat: '', kick: '', sound_kick: '', sound_snare: '', sound_crash: '',
 };
 
 /* The id part of a pasted link, for the preview only; the server does the
@@ -126,6 +126,7 @@ export default function SongEditor({ id }) {
         <legend>From the drum tab</legend>
         <label>Link to the tab<input value={form.tab_url} onChange={set('tab_url')} placeholder="https://www.songsterr.com/…" /></label>
         <label>Hi-hat<input value={form.hihat} onChange={set('hihat')} placeholder="e.g. Steady 8ths, open on the &amp; of 4 in the chorus" maxLength={500} /></label>
+        <label>Kick pattern<input value={form.kick} onChange={set('kick')} placeholder="Kicks on each beat, e.g. 1-0-2-0" maxLength={200} /></label>
         <label>Tab details
           <textarea className="mono" rows={10} value={form.tab_notes} onChange={set('tab_notes')}
             placeholder={'Intro: 4 bars hats only\nVerse groove:\nHH |x-x-x-x-x-x-x-x-|\nSD |----o-------o---|\nBD |o-------o-o-----|'} />

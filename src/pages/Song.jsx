@@ -99,7 +99,7 @@ export default function Song({ id, me }) {
   const markers = song.markers.filter((m) => m.version === version);
   const hasSounds = song.sound_kick || song.sound_snare || song.sound_crash;
   const hasModule = song.kit_number || song.kit_name || song.module_notes || hasSounds;
-  const hasTab = song.tab_url || song.tab_notes || song.hihat;
+  const hasTab = song.tab_url || song.tab_notes || song.hihat || song.kick;
 
   return (
     <article className="song">
@@ -216,7 +216,8 @@ export default function Song({ id, me }) {
           <h2>From the tab</h2>
           {song.tab_url && <p><a href={song.tab_url} target="_blank" rel="noreferrer noopener">Open the drum tab ↗</a></p>}
           {song.hihat && <p className="hihat"><strong>Hi-hat:</strong> {song.hihat}</p>}
-          {song.tab_notes ? <pre className="tab">{song.tab_notes}</pre> : !song.tab_url && !song.hihat && <p className="muted">No tab details yet.</p>}
+          {song.kick && <p className="hihat"><strong>Kick pattern:</strong> {song.kick} <span className="muted small-text">(number of kicks on each beat, 1-2-3-4)</span></p>}
+          {song.tab_notes ? <pre className="tab">{song.tab_notes}</pre> : !song.tab_url && !song.hihat && !song.kick && <p className="muted">No tab details yet.</p>}
         </section>
         <section className={`panel wide ${song.general_notes ? '' : 'blank'}`}>
           <h2>Notes</h2>

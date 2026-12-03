@@ -76,6 +76,7 @@ function clean(body) {
     tab_notes: text(body.tab_notes, 50000, 'Tab notes'),
     general_notes: text(body.general_notes, 20000, 'Notes'),
     hihat: text(body.hihat, 500, 'The hi-hat note'),
+    kick: text(body.kick, 200, 'The kick pattern'),
     sound_kick: text(body.sound_kick, 200, 'The kick sound'),
     sound_snare: text(body.sound_snare, 200, 'The snare sound'),
     sound_crash: text(body.sound_crash, 200, 'The crash sound'),
@@ -93,7 +94,7 @@ function difficulty(v) {
 
 const FIELDS = ['title', 'artist', 'video_full', 'video_drumless', 'bpm', 'time_signature', 'status', 'difficulty',
   'kit_number', 'kit_name', 'tab_url', 'module_notes', 'tab_notes', 'general_notes',
-  'hihat', 'sound_kick', 'sound_snare', 'sound_crash'];
+  'hihat', 'kick', 'sound_kick', 'sound_snare', 'sound_crash'];
 
 export function listSongs(db) {
   return db.prepare(`SELECT s.id, s.title, s.artist, s.video_full, s.video_drumless, s.bpm, s.status, s.difficulty,
