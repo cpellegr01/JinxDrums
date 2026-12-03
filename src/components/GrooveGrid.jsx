@@ -4,7 +4,8 @@ import { setGroove } from '../api.js';
 /* Two bars of 16th notes, one row for the kick and one for the snare.
  * Stored as 64 characters: the 32 kick cells, then the 32 snare cells. */
 const STEPS = 32;
-const ROWS = [{ key: 'kick', label: 'Kick', offset: 0 }, { key: 'snare', label: 'Snare', offset: STEPS }];
+/* Snare drawn above kick, as on a drum tab; storage order is unchanged. */
+const ROWS = [{ key: 'snare', label: 'Snare', offset: STEPS }, { key: 'kick', label: 'Kick', offset: 0 }];
 const COUNTS = ['1', 'e', '&', 'a', '2', 'e', '&', 'a', '3', 'e', '&', 'a', '4', 'e', '&', 'a'];
 const EMPTY = '-'.repeat(STEPS * 2);
 
@@ -32,7 +33,7 @@ export default function GrooveGrid({ song, canEdit, onSaved }) {
   return (
     <section className="panel wide groove">
       <div className="groove-head">
-        <h2>Kick &amp; snare, 2 bars</h2>
+        <h2>Snare &amp; kick, 2 bars</h2>
         {canEdit && cells.includes('x') && <button type="button" className="btn small ghost" onClick={clear}>Clear</button>}
       </div>
       {canEdit && <p className="muted small-text">Tap a box to add or remove a hit. It saves straight away.</p>}
