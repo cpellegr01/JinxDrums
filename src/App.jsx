@@ -25,8 +25,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <a className="brand" href={href('library')}>
-          <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="24" rx="20" ry="7" /><path d="M12 24v16c0 3.9 9 7 20 7s20-3.1 20-7V24" /><path className="sticks" d="M20 10l10 12M44 10L34 22" /></svg>
-          <span>Jinx Drums</span>
+          <img src="/logo.png" alt="Jinx Drums" />
         </a>
         <nav>
           {me?.canEdit && <a className="btn small" href={href('new')}>Add song</a>}
