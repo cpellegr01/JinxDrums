@@ -24,7 +24,8 @@ runtime dependencies.
   `library-2026-12b` (applied by `applySongUpdate`) swapped music videos for
   studio-audio uploads, fixed three wrong titles/artists, and filled tab
   links, hi-hat notes and TD-50X sound tips where empty. Keep `songs.json`
-  in step so a fresh install matches. `library-2026-12c` replaced ten picks that
+  in step so a fresh install matches. `library-2026-12e` added 14 Top Gun and Top Gun: Maverick soundtrack songs.
+  `library-2026-12c` replaced ten picks that
   turned out to be live, re-recorded or music-video versions.
 - Videos must be the studio album recording by the real band: no live
   albums (check a Topic track's album line), no covers or re-records, no

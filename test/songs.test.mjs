@@ -31,7 +31,7 @@ describe('Songs', () => {
   test('the starter list loads once into a new database', () => {
     const db = openDatabase(':memory:');
     const songs = listSongs(db);
-    assert.equal(songs.length, 88);
+    assert.equal(songs.length, 102);
     assert.ok(songs.every((s) => s.difficulty >= 1 && s.difficulty <= 3));
     const shoot = songs.find((s) => s.title === 'Shoot to Thrill');
     assert.equal(shoot.video_drumless, 'Qf3IetHh11Q');
@@ -116,9 +116,9 @@ test('the December library update reaches a library made before it', async () =>
   assert.equal(byTitle.Hysteria.difficulty, 3);
   assert.equal(listSongs(db).filter((s) => s.title === 'Tom Sawyer').length, 1);
   assert.equal(byTitle['Everlong'].video_drumless, '1BSds19RmVc');
-  assert.equal(listSongs(db).length, 3 + 40);
+  assert.equal(listSongs(db).length, 3 + 40 + 14);
   db.close();
-  assert.equal(listSongs(openDatabase(file)).length, 43);
+  assert.equal(listSongs(openDatabase(file)).length, 57);
   rmSync(dir, { recursive: true, force: true });
 });
 

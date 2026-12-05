@@ -1,0 +1,258 @@
+{
+ "add": [
+  {
+   "title": "Danger Zone",
+   "artist": "Kenny Loggins",
+   "video_full": "yK0P1Bk8Cx4",
+   "full_loudness": -11.7,
+   "video_drumless": "EVfSTcPtv2Y",
+   "drumless_loudness": -10.2,
+   "difficulty": 2
+  },
+  {
+   "title": "Mighty Wings",
+   "artist": "Cheap Trick",
+   "video_full": "V9_trNmy0MI",
+   "full_loudness": -11.3,
+   "video_drumless": "QTe0g4SnQBE",
+   "drumless_loudness": -13.7,
+   "difficulty": 2
+  },
+  {
+   "title": "Playing with the Boys",
+   "artist": "Kenny Loggins",
+   "video_full": "DQ_lHyXrpDQ",
+   "full_loudness": -12.3,
+   "video_drumless": null,
+   "drumless_loudness": null,
+   "difficulty": 1
+  },
+  {
+   "title": "Lead Me On",
+   "artist": "Teena Marie",
+   "video_full": "dbH_CmXg2Sw",
+   "full_loudness": -12,
+   "video_drumless": null,
+   "drumless_loudness": null,
+   "difficulty": 1
+  },
+  {
+   "title": "Take My Breath Away",
+   "artist": "Berlin",
+   "video_full": "9rEELuUX-uI",
+   "full_loudness": -11.8,
+   "video_drumless": "1zIB816BOls",
+   "drumless_loudness": -9.4,
+   "difficulty": 1
+  },
+  {
+   "title": "Hot Summer Nights",
+   "artist": "Miami Sound Machine",
+   "video_full": "f_Zl34puXfc",
+   "full_loudness": -12.8,
+   "video_drumless": null,
+   "drumless_loudness": null,
+   "difficulty": 2
+  },
+  {
+   "title": "Heaven in Your Eyes",
+   "artist": "Loverboy",
+   "video_full": "L3zKRWs-Y50",
+   "full_loudness": -13.9,
+   "video_drumless": null,
+   "drumless_loudness": null,
+   "difficulty": 1
+  },
+  {
+   "title": "Through the Fire",
+   "artist": "Larry Greene",
+   "video_full": "Bqi3nsCE16I",
+   "full_loudness": -12.9,
+   "video_drumless": null,
+   "drumless_loudness": null,
+   "difficulty": 1
+  },
+  {
+   "title": "Destination Unknown",
+   "artist": "Marietta",
+   "video_full": "XfYmlhz3mIk",
+   "full_loudness": -12.7,
+   "video_drumless": null,
+   "drumless_loudness": null,
+   "difficulty": 1
+  },
+  {
+   "title": "Top Gun Anthem",
+   "artist": "Harold Faltermeyer",
+   "video_full": "xeQUxNf3G6k",
+   "full_loudness": -11.8,
+   "video_drumless": "mTwlSk62EY4",
+   "drumless_loudness": -16.6,
+   "difficulty": 1
+  },
+  {
+   "title": "Hold My Hand",
+   "artist": "Lady Gaga",
+   "video_full": "Yx3K3g4CtoQ",
+   "full_loudness": -7.8,
+   "video_drumless": "H46XlzSWpyg",
+   "drumless_loudness": -9.7,
+   "difficulty": 1
+  },
+  {
+   "title": "I Ain't Worried",
+   "artist": "OneRepublic",
+   "video_full": "W97Sv-SHnDU",
+   "full_loudness": -8.9,
+   "video_drumless": "69odR4plbyo",
+   "drumless_loudness": -12.3,
+   "difficulty": 1
+  },
+  {
+   "title": "Great Balls of Fire",
+   "artist": "Jerry Lee Lewis",
+   "video_full": "V_FAqr6rP4w",
+   "full_loudness": -14.3,
+   "video_drumless": "PWn3ZcUSrhI",
+   "drumless_loudness": -16.5,
+   "difficulty": 1
+  },
+  {
+   "title": "You've Lost That Lovin' Feelin'",
+   "artist": "The Righteous Brothers",
+   "video_full": "xbg1gkWb0Wo",
+   "full_loudness": -16.3,
+   "video_drumless": null,
+   "drumless_loudness": null,
+   "difficulty": 1
+  }
+ ],
+ "notes": [
+  {
+   "title": "Danger Zone",
+   "tab_url": "https://www.songsterr.com/a/wsa/kenny-loggins-danger-zone-drum-tab-s40427t8",
+   "hihat": "Driving 8ths, open on the off-beats in the chorus",
+   "kick": "1-0-2-0",
+   "sound_kick": "7 Ambience Maple K",
+   "sound_snare": "234 Gate Snare",
+   "sound_crash": "523 Power Medium Cr"
+  },
+  {
+   "title": "Mighty Wings",
+   "tab_url": "https://www.songsterr.com/a/wsa/cheap-trick-mighty-wings-drum-tab-s173516t3",
+   "hihat": "Steady 8ths, half-open in the chorus",
+   "kick": "1-0-1-0",
+   "sound_kick": "7 Ambience Maple K",
+   "sound_snare": "205 Power Fat S",
+   "sound_crash": "523 Power Medium Cr"
+  },
+  {
+   "title": "Playing with the Boys",
+   "tab_url": "https://www.songsterr.com/a/wsa/kenny-loggins-playing-with-the-boys-drum-tab-s208869t3",
+   "hihat": "Straight 8ths, light and even",
+   "kick": "1-0-1-0",
+   "sound_kick": "16 Close Mic 22\" K",
+   "sound_snare": "205 Power Fat S",
+   "sound_crash": "531 Custom Med Cr"
+  },
+  {
+   "title": "Lead Me On",
+   "tab_url": "https://www.songsterr.com/a/wsa/teena-marie-lead-me-on-drum-tab-s2067526t3",
+   "hihat": "Slow 8ths, soft",
+   "kick": "1-0-1-0",
+   "sound_kick": "16 Close Mic 22\" K",
+   "sound_snare": "156 MapleOilFinish S",
+   "sound_crash": "517 Warm MedThin Cr"
+  },
+  {
+   "title": "Take My Breath Away",
+   "tab_url": "https://www.songsterr.com/a/wsa/berlin-take-my-breath-away-drum-tab-s2567t4",
+   "hihat": "Slow, soft 8ths over a drum-machine feel",
+   "kick": "1-0-1-0",
+   "sound_kick": "105 Analog Kick 1",
+   "sound_snare": "234 Gate Snare",
+   "sound_crash": "531 Custom Med Cr"
+  },
+  {
+   "title": "Hot Summer Nights",
+   "tab_url": "https://www.songsterr.com/a/wsa/miami-sound-machine-hot-summer-nights-drum-tab-s2134651t3",
+   "hihat": "Busy 16ths with open accents",
+   "kick": "1-1-1-1",
+   "sound_kick": "16 Close Mic 22\" K",
+   "sound_snare": "205 Power Fat S",
+   "sound_crash": "517 Warm MedThin Cr"
+  },
+  {
+   "title": "Heaven in Your Eyes",
+   "tab_url": "https://www.songsterr.com/a/wsa/loverboy-top-gun-heaven-in-your-eyes-mv-loverboy-drum-tab-s2213268t2",
+   "hihat": "Slow 8ths; ride and crashes in the big chorus",
+   "kick": "1-0-1-0",
+   "sound_kick": "7 Ambience Maple K",
+   "sound_snare": "205 Power Fat S",
+   "sound_crash": "523 Power Medium Cr"
+  },
+  {
+   "title": "Through the Fire",
+   "tab_url": "https://www.songsterr.com/a/wsa/larry-greene-through-the-fire-top-gun-1986-drum-tab-s1480458t4",
+   "hihat": "Slow 8ths, power-ballad feel",
+   "kick": "1-0-1-0",
+   "sound_kick": "7 Ambience Maple K",
+   "sound_snare": "205 Power Fat S",
+   "sound_crash": "523 Power Medium Cr"
+  },
+  {
+   "title": "Destination Unknown",
+   "tab_url": "https://www.songsterr.com/a/wsa/marietta-destination-unknown-top-gun-soundtrack-drum-tab-s1987745t3",
+   "hihat": "Even 16ths, synth-pop feel",
+   "kick": "1-1-1-1",
+   "sound_kick": "105 Analog Kick 1",
+   "sound_snare": "146 Modern Brass S",
+   "sound_crash": "517 Warm MedThin Cr"
+  },
+  {
+   "title": "Top Gun Anthem",
+   "tab_url": "https://www.songsterr.com/a/wsa/harold-faltermeyer-steve-stevens-top-gun-anthem-drum-tab-s37261t11",
+   "hihat": "Half-time feel; quarter notes on the hat, big crashes on the hits",
+   "kick": "1-0-0-0",
+   "sound_kick": "7 Ambience Maple K",
+   "sound_snare": "234 Gate Snare",
+   "sound_crash": "523 Power Medium Cr"
+  },
+  {
+   "title": "Hold My Hand",
+   "tab_url": "https://www.songsterr.com/a/wsa/lady-gaga-hold-my-hand-drum-tab-s514477t10",
+   "hihat": "Slow 8ths; ride and crash wash in the last chorus",
+   "kick": "1-0-1-0",
+   "sound_kick": "24 Big Mic K",
+   "sound_snare": "205 Power Fat S",
+   "sound_crash": "523 Power Medium Cr"
+  },
+  {
+   "title": "I Ain't Worried",
+   "tab_url": "https://www.songsterr.com/a/wsa/onerepublic-i-ain-t-worried-from-top-gun-maverick-drum-tab-s520031t7",
+   "hihat": "Light 8ths with claps on 2 and 4",
+   "kick": "1-0-1-0",
+   "sound_kick": "16 Close Mic 22\" K",
+   "sound_snare": "156 MapleOilFinish S",
+   "sound_crash": "517 Warm MedThin Cr"
+  },
+  {
+   "title": "Great Balls of Fire",
+   "tab_url": "https://www.songsterr.com/a/wsa/jerry-lee-lewis-great-balls-of-fire-drum-tab-s11691t5",
+   "hihat": "Shuffle on the snare and ride; swung 8ths",
+   "kick": "1-0-1-0",
+   "sound_kick": "22 Vintage1 22\" K",
+   "sound_snare": "166 40s Maple S",
+   "sound_crash": "515 Trad Thin Cr"
+  },
+  {
+   "title": "You've Lost That Lovin' Feelin'",
+   "tab_url": "https://www.songsterr.com/a/wsa/the-righteous-brothers-you-ve-lost-that-lovin-feelin-drum-tab-s16409t5",
+   "hihat": "Slow 8ths, soft; big build at the end",
+   "kick": "1-0-1-0",
+   "sound_kick": "22 Vintage1 22\" K",
+   "sound_snare": "166 40s Maple S",
+   "sound_crash": "515 Trad Thin Cr"
+  }
+ ]
+}

@@ -54,11 +54,13 @@ export function openDatabase(path = DEFAULT_DB_PATH, { seed = true } = {}) {
     applySongUpdate(db, 'library-2026-12b');
     applySongUpdate(db, 'library-2026-12c'); // live and fake uploads swapped for album recordings
     applySongUpdate(db, 'library-2026-12d'); // kick pattern for every song
+    applySongUpdate(db, 'library-2026-12e'); // Top Gun and Top Gun: Maverick soundtracks
   }
   return db;
 }
 
 /* A one-off update, applied once (meta flag), in three parts:
+ * - add: new songs, never added twice (matched on title and artist).
  * - videos: replaces a song's full-song video only while it still holds the
  *   `old` id it was seeded with, so a video an administrator has since chosen
  *   is left alone. Loudness comes with it.
@@ -71,6 +73,13 @@ function applySongUpdate(db, name) {
   const now = new Date().toISOString();
   db.exec('BEGIN');
   try {
+    const exists = db.prepare('SELECT 1 FROM songs WHERE lower(title) = lower(?) AND lower(artist) = lower(?)');
+    const insert = db.prepare(`INSERT INTO songs (title, artist, video_full, video_drumless, difficulty, full_loudness, drumless_loudness, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    for (const s of update.add ?? []) {
+      if (!exists.get(s.title, s.artist)) insert.run(s.title, s.artist, s.video_full, s.video_drumless ?? null, s.difficulty ?? null,
+        s.full_loudness ?? null, s.drumless_loudness ?? null, now, now);
+    }
     const swap = db.prepare(`UPDATE songs SET video_full = ?, full_loudness = ? WHERE video_full = ?`);
     const full = db.prepare(`UPDATE songs SET full_loudness = ? WHERE video_full = ?`);
     const drumless = db.prepare(`UPDATE songs SET drumless_loudness = ? WHERE video_drumless = ?`);
